@@ -1,0 +1,40 @@
+{
+  "name": "@cryptorill/components-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo for @cryptorill/web-components and its framework wrappers.",
+  "license": "SEE LICENSE IN packages/web-components/LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptorill/web-components.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "bun run scripts/build-packages.mjs",
+    "build:core": "bun run --cwd packages/web-components build",
+    "build:wrappers": "bun run scripts/build-packages.mjs --wrappers-only",
+    "icons:generate": "bun scripts/generate-token-icons.mjs",
+    "test": "bun run test:unit && bun run test:e2e",
+    "test:unit": "bun run --cwd packages/web-components test:unit",
+    "test:e2e": "bun run --cwd packages/web-components test:e2e",
+    "packages:validate": "bun run scripts/validate-packages.mjs",
+    "pack:check": "bun run scripts/pack-check.mjs",
+    "verify": "bun run packages:validate && bun run build && bun run pack:check",
+    "changeset": "changeset",
+    "changeset:auto": "bun scripts/auto-changeset.mjs --write",
+    "changeset:check": "bun scripts/auto-changeset.mjs --check",
+    "version": "changeset version && bun install --lockfile-only",
+    "release": "bun run build && changeset publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "husky": "^9.1.7",
+    "typescript": "^5.9.3"
+  }
+}
